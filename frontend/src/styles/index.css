@@ -1,0 +1,404 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base ── */
+:root {
+  color: #0f172a;
+  background: #f8fafc;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: #f8fafc;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+/* ── Page transition ── */
+.page-transition {
+  animation: fadeIn 180ms ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ══════════════════════════════════════
+   HERO SECTION
+══════════════════════════════════════ */
+
+/* Navbar overlays the hero; on pages without a hero it still renders
+   at the top of the document flow via `position: absolute` inside a
+   `position: relative` wrapper. */
+.hero-navbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+}
+
+/* Full-bleed hero wrapper */
+.hero-section {
+  position: relative;
+  min-height: 100vh;
+  background-image: url("https://i.pinimg.com/736x/3f/fa/b0/3ffab0b4a4dcf47e8c17a79576c72b18.jpg");
+  background-size: cover;
+  background-position: center bottom;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-bottom: 0;
+}
+
+/* Gradient overlay — dark at bottom, lighter at top */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(8, 20, 10, 0.3) 0%,
+    rgba(8, 20, 10, 0.48) 45%,
+    rgba(8, 20, 10, 0.7) 75%,
+    rgba(8, 20, 10, 0.82) 100%
+  );
+}
+
+/* Content sits above the overlay */
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 80rem;
+  margin: 0 auto;
+  width: 100%;
+  padding: 6rem 1.5rem 0;
+}
+
+/* ── Category badges ── */
+.hero-badges {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+}
+
+.hero-badge {
+  display: inline-block;
+  padding: 0.35rem 1rem;
+  border-radius: 9999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  color: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(4px);
+  background: rgba(255, 255, 255, 0.12);
+  cursor: default;
+}
+
+.hero-badge-active {
+  background: rgba(255, 255, 255, 0.28);
+  border-color: rgba(255, 255, 255, 0.75);
+  color: #fff;
+}
+
+/* ── Heading ── */
+.hero-title {
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.13;
+  color: #ffffff;
+  max-width: 36rem;
+  margin: 0 0 1rem;
+}
+
+.hero-title-accent {
+  color: #93c5fd; /* blue-300 */
+}
+
+/* ── Subtitle ── */
+.hero-subtitle {
+  font-size: 0.97rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.78);
+  max-width: 30rem;
+  margin-bottom: 2.5rem;
+}
+
+/* ══════════════════════════════════════
+   HERO SEARCH CARD
+══════════════════════════════════════ */
+.hero-search-card {
+  background: #ffffff;
+  border-radius: 1.25rem 1.25rem 0 0;
+  padding: 1.75rem 1.75rem 0;
+  box-shadow: 0 -4px 60px rgba(0, 0, 0, 0.18);
+  margin-top: 0;
+}
+
+.hero-search-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .hero-search-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-search-row {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.hero-search-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.hero-search-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #64748b;
+}
+
+.hero-search-input {
+  height: 2.75rem;
+  border: none;
+  outline: none;
+  font-size: 0.88rem;
+  color: #0f172a;
+  border-bottom: 1.5px solid #e2e8f0;
+  background: transparent;
+  transition: border-color 150ms;
+}
+
+.hero-search-input:focus {
+  border-color: #2563eb;
+}
+
+.hero-search-input::placeholder {
+  color: #94a3b8;
+}
+
+/* ── Footer row of the search card ── */
+.hero-search-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 0 1.25rem;
+  margin-top: 0.75rem;
+  border-top: 1px solid #f1f5f9;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.hero-filter-chips {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.hero-filter-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 9999px;
+  border: 1.5px solid #e2e8f0;
+  color: #64748b;
+  background: transparent;
+  cursor: pointer;
+  transition: all 150ms;
+}
+
+.hero-filter-icon:hover {
+  border-color: #2563eb;
+  color: #2563eb;
+}
+
+.hero-chip {
+  padding: 0.3rem 0.9rem;
+  border-radius: 9999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border: 1.5px solid #e2e8f0;
+  color: #475569;
+  background: transparent;
+  cursor: pointer;
+  transition: all 150ms;
+}
+
+.hero-chip:hover {
+  border-color: #2563eb;
+  color: #2563eb;
+}
+
+.hero-chip-active {
+  background: #eff6ff;
+  border-color: #2563eb;
+  color: #2563eb;
+}
+
+/* Search submit button */
+.hero-search-btn {
+  width: 2.75rem;
+  height: 2.75rem;
+  min-width: 2.75rem;
+  border-radius: 9999px;
+  background: #0f172a;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.35);
+  transition:
+    background 150ms,
+    transform 100ms;
+}
+
+.hero-search-btn:hover {
+  background: #2563eb;
+}
+
+.hero-search-btn:active {
+  transform: scale(0.95);
+}
+
+/* ══════════════════════════════════════
+   NAVBAR — SOLID (inner pages)
+══════════════════════════════════════ */
+
+/* Solid sticky mode used on non-home pages */
+.hero-navbar--solid {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid #e2e8f0;
+  box-shadow: 0 1px 6px rgba(15, 23, 42, 0.06);
+}
+
+/* In solid mode, override overlay-white styles to dark */
+.hero-navbar--solid .nav-logo {
+  color: #0f172a !important;
+}
+.hero-navbar--solid .nav-logo svg {
+  color: #2563eb !important;
+}
+.hero-navbar--solid .nav-pill {
+  background: rgba(37, 99, 235, 0.08) !important;
+  border-color: rgba(37, 99, 235, 0.2) !important;
+}
+.hero-navbar--solid .nav-link-item {
+  color: #475569 !important;
+}
+.hero-navbar--solid .nav-link-item:hover {
+  color: #2563eb !important;
+}
+.hero-navbar--solid .nav-link-active {
+  background: #2563eb !important;
+  color: #fff !important;
+}
+.hero-navbar--solid .nav-cta-login {
+  color: #2563eb !important;
+}
+.hero-navbar--solid .nav-burger {
+  color: #0f172a !important;
+  background: #f1f5f9 !important;
+}
+
+/* ── Nav item helpers ── */
+.nav-link-item {
+  white-space: nowrap;
+}
+
+.nav-link-active {
+  /* active state handled inline via style prop in Navbar.tsx */
+}
+
+.nav-logo {
+  text-decoration: none;
+  letter-spacing: -0.02em;
+}
+
+.nav-burger {
+  transition: background 150ms;
+}
+
+.nav-pill {
+  transition: background 200ms;
+}
+
+.nav-cta-login {
+  letter-spacing: 0.01em;
+}
+
+/* ══════════════════════════════════════
+   PAGE BANNER  (inner-page hero strip)
+══════════════════════════════════════ */
+
+/* Gradient banner used at the top of every non-home page */
+.page-banner {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 60%, #2563eb 100%);
+  padding: 5rem 1.5rem 3rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle dot pattern overlay */
+.page-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+.page-banner-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 80rem;
+  margin: 0 auto;
+}
+
+.page-banner-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0 0 0.5rem;
+}
+
+.page-banner-sub {
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.72);
+  margin: 0;
+}
